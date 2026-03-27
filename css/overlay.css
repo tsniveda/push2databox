@@ -1,0 +1,229 @@
+/**
+ * overlay.css
+ * -----------
+ * Styles for the Push2Databox confirmation overlay injected into
+ * web pages by content.js.
+ *
+ * All selectors are prefixed with p2d- to avoid colliding with
+ * any styles on the host page.
+ *
+ * The overlay consists of:
+ *   #p2d-backdrop  — full-screen semi-transparent background
+ *   #p2d-card      — the centered confirmation card
+ */
+
+/* ── Backdrop ────────────────────────────────────────────── */
+
+#p2d-backdrop {
+  position:        fixed;
+  inset:           0;
+  background:      rgba(0, 0, 0, 0.45);
+  z-index:         2147483647; /* Max z-index to appear above all page content */
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  font-family:     -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* ── Card ────────────────────────────────────────────────── */
+
+#p2d-card {
+  background:    #ffffff;
+  border-radius: 12px;
+  box-shadow:    0 8px 32px rgba(0, 0, 0, 0.2);
+  width:         380px;
+  max-width:     calc(100vw - 32px);
+  padding:       0;
+  overflow:      hidden;
+}
+
+/* ── Header ──────────────────────────────────────────────── */
+
+.p2d-header {
+  background:      #057a55;
+  color:           white;
+  padding:         12px 16px;
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+}
+
+.p2d-title {
+  font-size:   14px;
+  font-weight: 600;
+}
+
+.p2d-close {
+  background:  none;
+  border:      none;
+  color:       rgba(255,255,255,0.8);
+  cursor:      pointer;
+  font-size:   16px;
+  line-height: 1;
+  padding:     0 2px;
+}
+
+.p2d-close:hover { color: white; }
+
+/* ── Metadata block ──────────────────────────────────────── */
+
+.p2d-meta {
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 10px 16px;
+}
+
+.p2d-meta-row {
+  display:     flex;
+  align-items: center;
+  gap:         10px;
+  padding:     3px 0;
+  font-size:   12px;
+}
+
+.p2d-label {
+  font-weight:    600;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  font-size:      10px;
+  color:          #6b7280;
+  min-width:      64px;
+}
+
+.p2d-value {
+  color:      #111;
+  font-size:  12px;
+  flex:       1;
+  word-break: break-all;
+}
+
+/* ── Section titles within fields area ───────────────────── */
+
+.p2d-section-title {
+  font-size:      10px;
+  font-weight:    700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color:          #057a55;
+  margin:         10px 0 6px;
+  padding-bottom: 4px;
+  border-bottom:  1px solid #e5e7eb;
+}
+
+.p2d-section-title:first-child { margin-top: 0; }
+
+/* ── Editable fields ─────────────────────────────────────── */
+
+.p2d-fields {
+  padding: 12px 16px 4px;
+}
+
+.p2d-field-label {
+  display:        block;
+  font-size:      10px;
+  font-weight:    600;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color:          #6b7280;
+  margin-bottom:  3px;
+}
+
+.p2d-hint {
+  font-size:      10px;
+  font-weight:    400;
+  text-transform: none;
+  color:          #9ca3af;
+  margin-left:    6px;
+  letter-spacing: 0;
+}
+
+.p2d-input {
+  display:       block;
+  width:         100%;
+  padding:       7px 10px;
+  border:        1px solid #d1d5db;
+  border-radius: 6px;
+  font-size:     13px;
+  background:    #fff;
+  outline:       none;
+  margin-bottom: 10px;
+  box-sizing:    border-box;
+  font-family:   inherit;
+  color:         #111;
+}
+
+.p2d-input:focus { border-color: #057a55; }
+.p2d-input:disabled { background: #f3f4f6; color: #9ca3af; }
+
+/* ── Action buttons ──────────────────────────────────────── */
+
+.p2d-actions {
+  display: flex;
+  gap:     8px;
+  padding: 4px 16px 14px;
+}
+
+.p2d-btn-primary,
+.p2d-btn-secondary {
+  flex:          1;
+  padding:       9px;
+  border:        none;
+  border-radius: 6px;
+  font-size:     13px;
+  font-weight:   600;
+  cursor:        pointer;
+  font-family:   inherit;
+}
+
+.p2d-btn-primary {
+  background: #057a55;
+  color:      #fff;
+  flex:       2;
+}
+.p2d-btn-primary:hover    { background: #046c4b; }
+.p2d-btn-primary:disabled { background: #6ee7b7; cursor: not-allowed; }
+
+.p2d-btn-secondary { background: #d1fae5; color: #057a55; }
+.p2d-btn-secondary:hover { background: #a7f3d0; }
+
+/* ── Status message ──────────────────────────────────────── */
+
+.p2d-msg {
+  font-size:   12px;
+  min-height:  16px;
+  padding:     0 16px 10px;
+  text-align:  center;
+}
+.p2d-msg--ok  { color: #057a55; }
+.p2d-msg--err { color: #dc2626; }
+
+/* ── Success box ─────────────────────────────────────────── */
+
+.p2d-success {
+  margin:        0 16px 14px;
+  background:    #f0fdf4;
+  border:        1px solid #bbf7d0;
+  border-radius: 6px;
+  padding:       10px 12px;
+  font-size:     12px;
+  color:         #15803d;
+}
+
+.p2d-success strong {
+  display:       block;
+  margin-bottom: 4px;
+  font-size:     13px;
+}
+
+.p2d-id-row {
+  font-size: 11px;
+  color:     #6b7280;
+}
+
+.p2d-id-row span {
+  font-family:  monospace;
+  background:   #dcfce7;
+  border-radius: 3px;
+  padding:      1px 5px;
+  color:        #166534;
+}

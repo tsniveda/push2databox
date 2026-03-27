@@ -325,6 +325,15 @@ $('pushBtn').addEventListener('click', async () => {
     record['record_id'] = `rec_${Date.now()}`;
   }
 
+  // Always include the current tab URL for traceability
+  // Requires the activeTab permission already declared in manifest.json
+  try {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    if (tab?.url) record['source_url'] = tab.url;
+  } catch {
+    // If tab URL is unavailable (e.g. on chrome:// pages) skip silently
+  }
+
   record['occurredAt'] = new Date().toISOString();
 
   $('pushBtn').disabled = true;
@@ -343,8 +352,8 @@ $('pushBtn').addEventListener('click', async () => {
     $('pushSuccessBox').style.display = 'none';
     $('ingestionInfoBox').style.display = 'none';
 
-    const pushedFields = Object.keys(record).filter(k => k !== 'occurredAt' && k !== 'record_id');
-    showPushSuccess(currentMode, pushedFields, result);
+    const pushedFields = Object.keys(record).filter(k => k !== 'occurredAt' && k !== 'record_id' && k !== 'source_url');
+    showPushSuccess(currentMode, pushedFields, result, record['source_url']);
     setMsg('pushMsg', '', 'ok');
   } catch (e) {
     setMsg('pushMsg', `Error: ${e.message}`, 'err');
@@ -353,7 +362,137 @@ $('pushBtn').addEventListener('click', async () => {
   }
 });
 
-// ── Reset ─────────────────────────────────────────────────
+// ── Templates section ─────────────────────────────────────
+
+/**
+ * Toggles the templates section open/closed.
+ * Also populates the dataset dropdown and renders existing templates
+ * whenever the section is opened.
+ */
+$('templatesToggle').addEventListener('click', async () => {
+  const body     = $('templatesBody');
+  const chevron  = $('templatesChevron');
+  const isOpen   = body.style.display === 'block';
+
+  body.style.display    = isOpen ? 'none' : 'block';
+  chevron.textContent   = isOpen ? '▼' : '▲';
+
+  if (!isOpen) {
+    await populateTemplateDatasetDropdown();
+    await renderTemplatesList();
+  }
+});
+
+/**
+ * Populates the dataset dropdown in the new template form
+ * using datasets from the local registry.
+ * When a dataset is selected, its known fields are loaded
+ * into the field name dropdown.
+ */
+async function populateTemplateDatasetDropdown() {
+  const registry = await getDatasetRegistry();
+  const sel      = $('tplDataset');
+  sel.innerHTML  = '<option value="">— select a dataset —</option>';
+
+  registry.forEach(ds => {
+    const opt   = document.createElement('option');
+    opt.value   = JSON.stringify({ id: ds.id, name: ds.name });
+    opt.textContent = ds.name;
+    sel.appendChild(opt);
+  });
+}
+
+/**
+ * When the user picks a dataset in the template form,
+ * load its known fields into the field name dropdown.
+ */
+$('tplDataset').addEventListener('change', async () => {
+  const val      = $('tplDataset').value;
+  const fieldSel = $('tplFieldName');
+  fieldSel.innerHTML = '<option value="">— select or type below —</option>';
+
+  if (!val) return;
+
+  const { id } = JSON.parse(val);
+  const fields  = await getKnownFieldsForDataset(id);
+
+  fields.forEach(f => {
+    const opt       = document.createElement('option');
+    opt.value       = f;
+    opt.textContent = f;
+    fieldSel.appendChild(opt);
+  });
+});
+
+/**
+ * Renders the list of saved templates in the templates section.
+ * Each row shows the template name, target dataset, field name,
+ * and a delete button.
+ */
+async function renderTemplatesList() {
+  const templates = await getTemplates();
+  const list      = $('templatesList');
+  list.innerHTML  = '';
+
+  if (!templates.length) {
+    list.innerHTML = '<p style="font-size:12px;color:#6b7280;margin-bottom:8px;">No templates yet. Create one below.</p>';
+    return;
+  }
+
+  templates.forEach(t => {
+    const row = document.createElement('div');
+    row.className = 'template-row';
+    row.innerHTML = `
+      <div class="template-info">
+        <div class="template-name">${t.name}</div>
+        <div class="template-sub">${t.datasetName} → ${t.fieldName}</div>
+      </div>
+      <button class="btn-delete" data-id="${t.id}">Remove</button>
+    `;
+    list.appendChild(row);
+  });
+}
+
+/**
+ * Handles delete clicks on template rows using event delegation.
+ */
+$('templatesList').addEventListener('click', async e => {
+  if (!e.target.classList.contains('btn-delete')) return;
+  const id = e.target.dataset.id;
+  if (!confirm('Remove this template?')) return;
+  await deleteTemplate(id);
+  await renderTemplatesList();
+});
+
+/**
+ * Saves a new template from the form inputs.
+ * The field name can come from either the dropdown (existing field)
+ * or the custom text input (new field).
+ */
+$('saveTemplateBtn').addEventListener('click', async () => {
+  const name          = $('tplName').value.trim();
+  const datasetRaw    = $('tplDataset').value;
+  const fieldSelected = $('tplFieldName').value.trim();
+  const fieldCustom   = $('tplFieldNameCustom').value.trim();
+  const fieldName     = fieldCustom || fieldSelected;
+
+  if (!name)       return setMsg('templateMsg', 'Enter a template name.', 'err');
+  if (!datasetRaw) return setMsg('templateMsg', 'Select a dataset.', 'err');
+  if (!fieldName)  return setMsg('templateMsg', 'Select or enter a field name.', 'err');
+
+  const { id: datasetId, name: datasetName } = JSON.parse(datasetRaw);
+
+  await saveTemplate(name, datasetId, datasetName, fieldName);
+
+  // Reset form
+  $('tplName').value            = '';
+  $('tplDataset').value         = '';
+  $('tplFieldName').innerHTML   = '<option value="">— select or type below —</option>';
+  $('tplFieldNameCustom').value = '';
+  setMsg('templateMsg', '✓ Template saved!', 'ok');
+
+  await renderTemplatesList();
+});
 
 $('resetBtn').addEventListener('click', async () => {
   if (!confirm('Reset Push2Databox?\n\nThis clears all local settings including your API key, account, data source, and dataset registry. Your data in Databox is not affected.')) return;

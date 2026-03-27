@@ -1,0 +1,91 @@
+/**
+ * confirmation.css
+ * ----------------
+ * Styles specific to the confirmation popup window.
+ * Extends popup.css — only overrides and additions are defined here.
+ */
+
+body {
+  width: 420px;
+  min-height: 480px;
+}
+
+/* ── Template metadata block ─────────────────────────────── */
+
+/* Summary block showing template name, dataset, and dataset ID */
+.confirm-meta {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-top: 4px;
+}
+
+.confirm-meta-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 5px 0;
+  border-bottom: 1px solid #f3f4f6;
+  font-size: 13px;
+}
+
+.confirm-meta-row:last-child {
+  border-bottom: none;
+}
+
+/* Left-side key label */
+.confirm-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  color: #6b7280;
+  min-width: 80px;
+  padding-top: 1px;
+}
+
+/* Right-side value */
+.confirm-value {
+  color: #111;
+  font-size: 13px;
+  flex: 1;
+  word-break: break-all;
+}
+
+/* Monospace style for IDs */
+.confirm-value.mono {
+  font-family: monospace;
+  font-size: 11px;
+  color: #374151;
+  background: #f3f4f6;
+  border-radius: 3px;
+  padding: 1px 6px;
+}
+
+/* ── Field hint ───────────────────────────────────────────── */
+
+/* Small helper text shown below the value input */
+.field-hint {
+  font-size: 11px;
+  color: #9ca3af;
+  margin-top: -6px;
+  margin-bottom: 10px;
+}
+
+/* ── Action buttons ──────────────────────────────────────── */
+
+.confirm-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* Cancel takes less visual weight than confirm */
+.confirm-actions .btn-secondary {
+  flex: 1;
+}
+
+.confirm-actions .btn-primary {
+  flex: 2;
+}

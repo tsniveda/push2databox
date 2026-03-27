@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="css/popup.css">
+  <link rel="stylesheet" href="css/confirmation.css">
+</head>
+<body>
+  <div class="header">📊 Push2Databox <span>Confirm Push</span></div>
+  <div class="body">
+
+    <!-- ── Template info ── -->
+    <div class="confirm-meta">
+      <div class="confirm-meta-row">
+        <span class="confirm-label">Template</span>
+        <span class="confirm-value" id="templateName"></span>
+      </div>
+      <div class="confirm-meta-row">
+        <span class="confirm-label">Dataset</span>
+        <span class="confirm-value" id="datasetName"></span>
+      </div>
+      <div class="confirm-meta-row">
+        <span class="confirm-label">Dataset ID</span>
+        <span class="confirm-value mono" id="datasetId"></span>
+      </div>
+    </div>
+
+    <!-- ── Editable push fields ── -->
+    <div class="step" style="margin-top: 12px;">
+      <div class="step-body" style="padding-top: 12px;">
+
+        <!-- Field name — pre-filled from template, editable -->
+        <label>Field Name</label>
+        <input type="text" id="fieldName" placeholder="e.g. competitor_price">
+
+        <!-- Value — pre-filled from selected text, editable -->
+        <label>Value</label>
+        <input type="text" id="fieldValue" placeholder="e.g. 49">
+        <p class="field-hint">Edit the value if needed — e.g. strip $ or /mo before pushing.</p>
+
+        <!-- Timestamp — defaults to now, editable -->
+        <label>Timestamp</label>
+        <input type="datetime-local" id="occurredAt">
+
+        <!-- Source URL — auto-captured, shown for reference -->
+        <label>Source URL</label>
+        <input type="text" id="sourceUrl" disabled>
+
+      </div>
+    </div>
+
+    <!-- ── Actions ── -->
+    <div class="confirm-actions">
+      <button class="btn-secondary" id="cancelBtn">Cancel</button>
+      <button class="btn-primary" id="confirmBtn">Push to Databox</button>
+    </div>
+
+    <div class="msg" id="confirmMsg"></div>
+
+    <!-- ── Success box shown after push ── -->
+    <div id="confirmSuccessBox" style="display:none" class="success-box">
+      <strong>✓ Pushed successfully!</strong>
+      <div class="info-row">Ingestion ID: <span id="ingestionId"></span></div>
+      <div class="info-row">Status: <span id="ingestionStatus"></span></div>
+    </div>
+
+  </div>
+
+  <!--
+    Load storage and api helpers first — confirmation.js depends on both.
+    templates.js is not needed here.
+  -->
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/confirmation.js"></script>
+</body>
+</html>

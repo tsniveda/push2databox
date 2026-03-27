@@ -15,6 +15,54 @@
         <span id="step1Title">Connect to Databox</span>
         <button class="btn-sm" id="changeAccountBtn" style="display:none; margin-left:auto">Change</button>
       </div>
+
+  <!-- ── Templates — separated from the main setup flow ── -->
+  <div style="padding: 0 16px;">
+    <hr class="templates-divider">
+  </div>
+  <div class="body" style="padding-top: 0;">
+
+    <!-- ── Templates ── -->
+    <div class="step" id="stepTemplates">
+      <div class="step-header" id="templatesToggle" style="cursor:pointer;">
+        <div class="step-num">⚡</div>
+        <div style="display:flex; flex-direction:column; flex:1; min-width:0;">
+          <span style="font-size:13px; font-weight:600;">Push Templates</span>
+          <span style="font-size:11px; color:#6b7280; font-weight:400;">Right-click any selected text to push</span>
+        </div>
+        <span id="templatesChevron" style="margin-left:auto; font-size:11px; color:#6b7280; flex-shrink:0;">▼</span>
+      </div>
+      <div id="templatesBody" style="display:none;">
+        <div class="step-body">
+
+          <!-- Existing templates list -->
+          <div id="templatesList"></div>
+
+          <!-- Create new template form -->
+          <div class="section-title" style="margin-top:8px;">New Template</div>
+
+          <label>Template Name</label>
+          <input type="text" id="tplName" placeholder="e.g. Competitor Price">
+
+          <label>Dataset</label>
+          <select id="tplDataset">
+            <option value="">— select a dataset —</option>
+          </select>
+
+          <label>Field Name</label>
+          <select id="tplFieldName">
+            <option value="">— select or type below —</option>
+          </select>
+          <input type="text" id="tplFieldNameCustom" placeholder="Or type a new field name">
+
+          <button class="btn-primary" id="saveTemplateBtn">Save Template</button>
+          <div class="msg" id="templateMsg"></div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
       <!-- API key input -->
       <div id="step1Body" class="step-body">
         <label>API Key</label>
@@ -169,6 +217,7 @@
   <script src="js/storage.js"></script>
   <script src="js/api.js"></script>
   <script src="js/ui.js"></script>
+  <script src="js/templates.js"></script>
   <script src="js/popup.js"></script>
 </body>
 </html>
