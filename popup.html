@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="css/popup.css">
+</head>
+<body>
+  <div class="header">📊 Push2Databox <span>v0.1</span></div>
+  <div class="body">
+
+    <!-- ── Step 1: API Key & Account (collapsible once connected) ── -->
+    <div class="step" id="step1">
+      <div class="step-header">
+        <div class="step-num" id="s1num">1</div>
+        <span id="step1Title">Connect to Databox</span>
+        <button class="btn-sm" id="changeAccountBtn" style="display:none; margin-left:auto">Change</button>
+      </div>
+      <!-- API key input -->
+      <div id="step1Body" class="step-body">
+        <label>API Key</label>
+        <input type="password" id="apiKey" placeholder="Paste your Databox API key">
+        <button class="btn-primary" id="connectBtn">Connect</button>
+        <div class="msg" id="connectMsg"></div>
+      </div>
+      <!-- Account picker — shown after key verification -->
+      <div id="step2Body" class="step-body" style="display:none">
+        <label>Account</label>
+        <select id="accountSelect"><option>— loading —</option></select>
+        <button class="btn-secondary" id="selectAccountBtn">Use This Account</button>
+        <div class="msg" id="accountMsg"></div>
+      </div>
+    </div>
+
+    <!-- ── Step 2: Data Source (collapsible once selected) ── -->
+    <div class="step locked" id="step2">
+      <div class="step-header">
+        <div class="step-num" id="s2num">2</div>
+        <span id="step2Title">Data Source</span>
+        <button class="btn-sm" id="changeDataSourceBtn" style="display:none; margin-left:auto">Change</button>
+      </div>
+      <!-- Collapsed summary -->
+      <div id="step2Summary" class="step-body" style="display:none">
+        <div style="font-size:13px; color:#374151;">
+          Source: <span class="dataset-pill" id="dataSourcePill"></span>
+        </div>
+        <div class="info-row">ID: <span id="dataSourceIdDisplay"></span></div>
+      </div>
+      <!-- Data source picker -->
+      <div id="dataSourceBody" class="step-body">
+        <div id="step2SelectSection">
+          <label>Select Data Source</label>
+          <select id="dataSourceSelect"><option>— loading —</option></select>
+          <button class="btn-secondary" id="selectDataSourceBtn">Use This Data Source</button>
+          <div class="msg" id="dataSourceMsg"></div>
+          <hr>
+          <div class="section-title">Or create a new data source</div>
+        </div>
+        <label>Data Source Name</label>
+        <input type="text" id="dataSourceName" placeholder="e.g. CRM System">
+        <button class="btn-primary" id="createDataSourceBtn">Create Data Source</button>
+        <div class="msg" id="createDataSourceMsg"></div>
+      </div>
+    </div>
+
+    <!-- ── Step 3: Dataset (collapsible once selected) ── -->
+    <div class="step locked" id="step3">
+      <div class="step-header">
+        <div class="step-num" id="s3num">3</div>
+        <span id="step3Title">Dataset</span>
+        <button class="btn-sm" id="changeDatasetBtn" style="display:none; margin-left:auto">Change</button>
+      </div>
+      <!-- Collapsed summary -->
+      <div id="step3Summary" class="step-body" style="display:none">
+        <div style="font-size:13px; color:#374151;">
+          Pushing to <span class="dataset-pill" id="datasetPill"></span>
+        </div>
+        <div class="info-row">ID: <span id="datasetIdDisplay"></span></div>
+      </div>
+      <!-- Select existing dataset -->
+      <div id="step3SelectBody" class="step-body" style="display:none">
+        <label>Select Dataset</label>
+        <select id="datasetSelect"><option>— loading —</option></select>
+        <button class="btn-secondary" id="useDatasetBtn">Use This Dataset</button>
+
+        <!-- Delete panel -->
+        <button class="btn-sm" id="toggleDeleteBtn" style="margin-bottom:0; margin-top:6px;">Manage local datasets</button>
+        <div class="delete-panel" id="deletePanel">
+          <div class="section-title" style="margin-bottom:8px;">Remove from local registry</div>
+          <p style="font-size:11px; color:#6b7280; margin-bottom:8px;">
+            Use this if you've deleted a dataset in Databox and want to remove it here.
+            This only removes it locally — it does not affect your Databox account.
+          </p>
+          <div id="deleteList"></div>
+        </div>
+
+        <hr>
+        <div class="section-title">Or create a new dataset</div>
+        <label>Dataset Name</label>
+        <input type="text" id="datasetName" placeholder="e.g. Competitor Intelligence">
+        <button class="btn-primary" id="createBtn">Create Dataset</button>
+        <div class="msg" id="createMsg"></div>
+      </div>
+      <!-- First run: no datasets exist yet -->
+      <div id="step3CreateBody" class="step-body" style="display:none">
+        <label>Dataset Name</label>
+        <input type="text" id="datasetNameNew" placeholder="e.g. Competitor Intelligence">
+        <button class="btn-primary" id="createBtnNew">Create Dataset</button>
+        <div class="msg" id="createMsgNew"></div>
+      </div>
+    </div>
+
+    <!-- ── Step 4: Push Data ── -->
+    <div class="step locked" id="step4">
+      <div class="step-header">
+        <div class="step-num" id="s4num">4</div>
+        Push Data
+      </div>
+      <div class="step-body">
+        <!-- Insert vs Update toggle -->
+        <div class="mode-toggle">
+          <button class="mode-btn active" id="modeInsert">➕ New Record</button>
+          <button class="mode-btn" id="modeUpdate">✏️ Update Record</button>
+        </div>
+        <!-- Primary key — Update mode only -->
+        <div id="pkRow" style="display:none; margin-bottom:10px;">
+          <label>Primary Key Value (record_id)</label>
+          <input type="text" id="pkValue" placeholder="e.g. rec_1234567890">
+        </div>
+        <!-- Existing fields — hidden for new datasets -->
+        <div id="existingFieldsSection" style="display:none">
+          <div class="section-title">Existing Fields</div>
+          <div class="fields-list" id="fieldsList"></div>
+        </div>
+        <hr id="fieldsDivider" style="display:none">
+        <!-- New field input -->
+        <div class="section-title">New Field</div>
+        <div class="add-field-row">
+          <input type="text" id="newFieldName" placeholder="Field name">
+          <input type="text" id="newFieldValue" placeholder="Value">
+          <button class="btn-sm" id="addFieldBtn">Add</button>
+        </div>
+        <!-- Staged fields -->
+        <div id="stagedFields"></div>
+        <button class="btn-primary" id="pushBtn" style="margin-top:4px">Push to Databox</button>
+        <div class="msg" id="pushMsg"></div>
+        <div id="pushSuccessBox" style="display:none"></div>
+        <div id="ingestionInfoBox" style="display:none" class="info-box">
+          <div class="info-box-title">Last Ingestion</div>
+          <div class="info-row">Ingestion ID: <span id="ingestionIdDisplay"></span></div>
+          <div class="info-row">Status: <span id="ingestionStatusDisplay"></span></div>
+          <div class="info-row">Timestamp: <span id="ingestionTimestampDisplay"></span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Reset link -->
+  <div style="text-align:center; padding: 0 16px 16px;">
+    <button id="resetBtn" class="btn-reset">Reset extension</button>
+  </div>
+
+  <!--
+    Scripts loaded in dependency order:
+    storage.js and api.js have no dependencies.
+    ui.js depends on storage.js (calls getDatasetRegistry, setStorage).
+    popup.js depends on all three.
+  -->
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/popup.js"></script>
+</body>
+</html>

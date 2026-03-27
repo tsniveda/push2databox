@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Push2Databox",
+  "version": "0.1",
+  "description": "Push data to Databox datasets via the Databox v1 API",
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "permissions": ["storage"],
+  "host_permissions": ["https://api.databox.com/*"]
+}

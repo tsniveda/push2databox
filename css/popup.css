@@ -1,0 +1,385 @@
+/* ── 9. Misc ─────────────────────────────────────────────── *//**
+ * popup.css
+ * ---------
+ * All styles for the Push2Databox extension popup.
+ *
+ * Sections:
+ *   1. Reset & base
+ *   2. Header
+ *   3. Steps (containers)
+ *   4. Form elements
+ *   5. Buttons
+ *   6. Push mode toggle
+ *   7. Field rows
+ *   8. Delete panel
+ *   9. Misc (dividers, labels, messages, success box)
+ */
+
+/* ── 1. Reset & base ─────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  width: 340px;
+  background: #f9fafb;
+  color: #111;
+}
+
+/* ── 2. Header ───────────────────────────────────────────── */
+.header {
+  background: #057a55;
+  color: white;
+  padding: 14px 16px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.header span {
+  opacity: .7;
+  font-weight: 400;
+  font-size: 12px;
+  margin-left: 6px;
+}
+
+.body {
+  padding: 16px;
+}
+
+/* ── 3. Steps ────────────────────────────────────────────── */
+.step {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #d1fae5;
+  color: #057a55;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.step.done .step-header {
+  color: #6b7280;
+}
+
+/* Locked steps are greyed out and non-interactive */
+.step.locked {
+  opacity: .45;
+  pointer-events: none;
+}
+
+.step-body {
+  padding: 0 14px 14px;
+}
+
+/* ── 4. Form elements ────────────────────────────────────── */
+label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: #6b7280;
+  margin-bottom: 4px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 13px;
+  background: #fff;
+  outline: none;
+  margin-bottom: 10px;
+}
+
+input:focus,
+select:focus {
+  border-color: #057a55;
+}
+
+input:disabled {
+  background: #f3f4f6;
+  color: #9ca3af;
+}
+
+/* ── 5. Buttons ──────────────────────────────────────────── */
+
+/* Base button reset */
+button {
+  width: 100%;
+  padding: 9px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Primary: green fill — main actions */
+.btn-primary { background: #057a55; color: #fff; }
+.btn-primary:hover { background: #046c4b; }
+.btn-primary:disabled { background: #6ee7b7; cursor: not-allowed; }
+
+/* Secondary: light green — less prominent actions */
+.btn-secondary { background: #d1fae5; color: #057a55; }
+.btn-secondary:hover { background: #a7f3d0; }
+
+/* Small inline button — used for "Add", "Change", "Manage" */
+.btn-sm {
+  width: auto;
+  padding: 5px 12px;
+  font-size: 12px;
+  background: #d1fae5;
+  color: #057a55;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+.btn-sm:hover { background: #a7f3d0; }
+
+/* Delete button — red tint for destructive actions */
+.btn-delete {
+  width: auto;
+  padding: 4px 10px;
+  font-size: 11px;
+  background: #fee2e2;
+  color: #b91c1c;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  margin-left: 8px;
+}
+.btn-delete:hover { background: #fecaca; }
+
+/* ── 6. Push mode toggle ─────────────────────────────────── */
+.mode-toggle {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.mode-btn {
+  flex: 1;
+  padding: 7px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #6b7280;
+}
+
+.mode-btn.active {
+  border-color: #057a55;
+  background: #d1fae5;
+  color: #057a55;
+}
+
+/* ── 7. Field rows ───────────────────────────────────────── */
+
+/* Row containing a field name select + value input */
+.field-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.field-row select,
+.field-row input {
+  margin-bottom: 0;
+  flex: 1;
+}
+
+/* × button to remove a staged field */
+.remove-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #9ca3af;
+  font-size: 16px;
+  padding: 0 4px;
+  width: auto;
+  line-height: 1;
+}
+.remove-btn:hover { color: #dc2626; }
+
+/* Row for adding a new field (name input + value input + Add button) */
+.add-field-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.add-field-row input {
+  margin-bottom: 0;
+  flex: 1;
+}
+
+/* ── 8. Delete panel ─────────────────────────────────────── */
+
+/* Collapsible panel shown under "Manage local datasets" */
+.delete-panel {
+  display: none;
+  margin-top: 10px;
+  padding: 10px;
+  background: #fff7f7;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+}
+
+.delete-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 0;
+  border-bottom: 1px solid #fee2e2;
+  font-size: 13px;
+}
+
+.delete-row:last-child {
+  border-bottom: none;
+}
+
+.delete-name {
+  flex: 1;
+  color: #374151;
+}
+
+/* ── Info rows & boxes ───────────────────────────────────── */
+
+/* Single key-value info line shown in collapsed step summaries */
+.info-row {
+  font-size: 11px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+.info-row span {
+  font-family: monospace;
+  font-size: 11px;
+  color: #374151;
+  background: #f3f4f6;
+  border-radius: 3px;
+  padding: 1px 5px;
+  word-break: break-all;
+}
+
+/* Ingestion result box shown after a successful push */
+.info-box {
+  margin-top: 8px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+.info-box-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: #057a55;
+  margin-bottom: 6px;
+}
+
+
+ 
+button.btn-reset,
+button.btn-reset:link,
+button.btn-reset:visited {
+  width: auto !important;
+  padding: 4px 10px !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  font-size: 11px !important;
+  color: #9ca3af !important;
+  cursor: pointer !important;
+  text-decoration: underline !important;
+  text-underline-offset: 2px !important;
+}
+button.btn-reset:hover,
+button.btn-reset:focus {
+  background: none !important;
+  color: #dc2626 !important;
+}
+hr {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 10px 0;
+}
+
+.section-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: #6b7280;
+  margin-bottom: 6px;
+}
+
+/* Pill showing the active dataset name in the collapsed summary */
+.dataset-pill {
+  display: inline-block;
+  background: #d1fae5;
+  color: #057a55;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+/* Status messages below buttons */
+.msg { font-size: 12px; min-height: 16px; margin-top: 6px; }
+.msg.ok   { color: #057a55; }
+.msg.err  { color: #dc2626; }
+.msg.info { color: #6b7280; }
+
+/* Success confirmation box shown after a successful push */
+.success-box {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: #15803d;
+  margin-top: 6px;
+}
+
+.success-box strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 13px;
+}
