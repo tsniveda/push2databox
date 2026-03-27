@@ -50,7 +50,6 @@ async function showOverlay(data) {
   const registry    = datasetRegistry || [];
   const entry       = registry.find(d => d.id === data.datasetId);
   const knownFields = entry?.knownFields || [];
-  console.log('Push2Databox: knownFields for dataset', data.datasetId, '→', knownFields);
 
   // Format timestamp for datetime-local input (YYYY-MM-DDTHH:MM)
   const now   = new Date();

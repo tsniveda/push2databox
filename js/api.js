@@ -76,7 +76,6 @@ async function fetchDataSources(apiKey, accountId) {
  */
 async function fetchDatasets(apiKey, dataSourceId) {
   const data = await apiFetch(`/v1/data-sources/${dataSourceId}/datasets`, apiKey);
-  console.log('fetchDatasets raw response:', data);
   return data.datasets || [];
 }
 
